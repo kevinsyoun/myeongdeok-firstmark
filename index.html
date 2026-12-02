@@ -132,20 +132,82 @@ a:focus-visible,button:focus-visible{outline:3px solid #75411e;outline-offset:3p
   .hero{padding:38px 5% 34px}
   .stats div{padding:12px 5px}
 }
-/* 혜택문의 플로팅 전화 버튼 (오른쪽 중간 높이 고정, 스크롤 시 따라다님) */
-.float-call{position:fixed;right:14px;top:58%;transform:translateY(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;background:linear-gradient(135deg,#10283b,#26465e);color:#fff;border:2px solid var(--brand);border-radius:999px;box-shadow:0 10px 26px #0000003d,0 2px 6px #0000002e;text-decoration:none;line-height:1;transition:transform .18s ease,box-shadow .18s ease;touch-action:manipulation;max-width:calc(100% - 20px)}
+/* 플로팅 버튼 스택 — 방문예약(모달) + 혜택문의(전화), 오른쪽 중간 높이 고정 */
+.float-stack{position:fixed;right:14px;top:58%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100% - 20px);pointer-events:none}
+.float-stack>*{pointer-events:auto}
+.float-visit{position:relative;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;background:linear-gradient(135deg,#e07237,#f2a468);color:#2a1503;border:2px solid #b94b16;border-radius:999px;box-shadow:0 10px 26px #0000003d,0 2px 6px #0000002e;line-height:1;font-family:inherit;cursor:pointer;touch-action:manipulation;transition:transform .18s ease,box-shadow .18s ease;max-width:100%}
+.float-visit::after{content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid #b94b16;opacity:0;pointer-events:none;animation:floatCallRing 3s ease-out infinite}
+.float-visit:hover{transform:translateX(-2px);box-shadow:0 14px 32px #0000004d,0 2px 6px #0000002e}
+.float-visit:focus-visible{outline:3px solid #75411e;outline-offset:3px}
+.float-visit-ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #f3d4bf}
+.float-visit-ico svg{display:block}
+.float-visit-txt{display:flex;flex-direction:column;gap:4px;white-space:nowrap;text-align:left}
+.float-visit-txt small{font-size:12px;font-weight:800;letter-spacing:.08em;color:#7a3410}
+.float-visit-txt strong{font-size:20px;font-weight:900;letter-spacing:-.02em;color:#2a1503}
+.float-call{position:relative;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;background:linear-gradient(135deg,#10283b,#26465e);color:#fff;border:2px solid var(--brand);border-radius:999px;box-shadow:0 10px 26px #0000003d,0 2px 6px #0000002e;text-decoration:none;line-height:1;transition:transform .18s ease,box-shadow .18s ease;touch-action:manipulation;max-width:100%}
 .float-call::after{content:"";position:absolute;inset:-2px;border-radius:999px;border:2px solid var(--brand);opacity:0;pointer-events:none;animation:floatCallRing 3s ease-out infinite}
 @keyframes floatCallRing{0%{transform:scale(1);opacity:.5}65%{transform:scale(1.05);opacity:0}100%{transform:scale(1.05);opacity:0}}
-.float-call:hover{transform:translateY(-50%) translateX(-2px);box-shadow:0 14px 32px #0000004d,0 2px 6px #0000002e}
+.float-call:hover{transform:translateX(-2px);box-shadow:0 14px 32px #0000004d,0 2px 6px #0000002e}
 .float-call:focus-visible{outline:3px solid #75411e;outline-offset:3px}
 .float-call-ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #f3d4bf}
 .float-call-ico svg{display:block}
 .float-call-txt{display:flex;flex-direction:column;gap:4px;white-space:nowrap;text-align:left}
 .float-call-txt small{font-size:12px;font-weight:800;letter-spacing:.08em;color:#ffc2a0}
 .float-call-txt strong{font-size:20px;font-weight:900;letter-spacing:-.02em;color:#fff}
-@media(max-width:700px){.float-call{right:10px;top:58%;gap:9px;padding:6px 15px 6px 6px}.float-call-ico{width:42px;height:42px}.float-call-txt small{font-size:11px}.float-call-txt strong{font-size:18px}}
-@media(max-width:360px){.float-call{padding:5px 12px 5px 5px;gap:7px}.float-call-ico{width:38px;height:38px}.float-call-txt strong{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.float-call,.float-call::after{animation:none;transition:none}}
+@media(max-width:700px){
+  .float-stack{right:8px;top:56%;gap:8px}
+  .float-visit{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 7px 8px;border-radius:16px;min-width:68px}
+  .float-visit-ico{width:34px;height:34px}
+  .float-visit-txt{align-items:center;white-space:normal;gap:2px}
+  .float-visit-txt small{display:none}
+  .float-visit-txt strong{font-size:13px;line-height:1.2;text-align:center;letter-spacing:-.03em}
+  .float-call{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 7px 8px;border-radius:16px;min-width:68px}
+  .float-call-ico{width:34px;height:34px}
+  .float-call-txt{align-items:center;white-space:normal;gap:2px}
+  .float-call-txt small{font-size:11.5px;white-space:nowrap}
+  .float-call-txt strong{display:none}
+}
+@media(max-width:360px){.float-stack{right:6px;gap:7px}.float-visit,.float-call{padding:8px 5px 7px;min-width:64px}.float-visit-ico,.float-call-ico{width:30px;height:30px}.float-visit-txt strong{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.float-call,.float-call::after,.float-visit,.float-visit::after{animation:none;transition:none}}
+/* 모델하우스 방문예약 모달 */
+body.vr-lock{overflow:hidden}
+.vr-overlay{position:fixed;inset:0;z-index:60;background:#0a1622e0;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.vr-overlay[hidden]{display:none}
+.vr-modal{position:relative;width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;color:#22384a;border-radius:14px;box-shadow:0 24px 60px #00000066;padding:26px 24px 22px;text-align:left}
+.vr-close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#f1f2f4;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;font-family:inherit}
+.vr-close:hover{background:#e6e9ec}
+.vr-close:focus-visible{outline:3px solid #75411e;outline-offset:2px}
+.vr-kicker{display:block;font-size:11px;letter-spacing:.16em;color:var(--action);font-weight:800}
+.vr-title{margin:6px 42px 10px 0;font-size:22px;line-height:1.35;color:var(--ink);font-weight:900;word-break:keep-all}
+.vr-guide{margin:0 0 16px;background:#fff4ec;color:#7a3410;border:1px solid #f3d4bf;font-weight:800;font-size:13.5px;line-height:1.6;border-radius:8px;padding:12px 14px;word-break:keep-all}
+.vr-error{display:none;margin:0 0 14px;background:#fdecea;border:1px solid #e7a9a2;color:#8a2c1f;border-radius:8px;padding:11px 13px;font-size:13.5px;line-height:1.6}
+.vr-error.show{display:block}
+.vr-error a{color:#8a2c1f;font-weight:900;text-decoration:underline}
+.vr-row{margin-bottom:12px}
+.vr-row label{display:block;font-size:13px;font-weight:800;margin-bottom:5px;color:var(--ink)}
+.vr-row .opt{font-weight:600;color:#7b8b88}
+.vr-row .req{color:#b4451f;font-weight:900}
+.vr-row input,.vr-row select,.vr-row textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #cfd4d9;border-radius:8px;background:#fff;color:#22384a;min-height:46px;-webkit-appearance:none;appearance:none}
+.vr-row select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%2310283b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px}
+.vr-row textarea{min-height:78px;resize:vertical;line-height:1.6}
+.vr-row input:focus,.vr-row select:focus,.vr-row textarea:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 3px #b94b162b}
+.vr-consent{display:flex;gap:9px;align-items:flex-start;background:#f7f8f9;border:1px solid #e3e6e9;border-radius:8px;padding:11px 12px;font-size:12.5px;line-height:1.55;margin:2px 0 14px;color:#33474a}
+.vr-consent input{width:19px;height:19px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--action)}
+.vr-consent strong{color:var(--ink)}
+.vr-submit{display:block;width:100%;border:0;border-radius:8px;background:var(--action);color:#fff;font-family:inherit;font-size:17px;font-weight:900;padding:15px;cursor:pointer;min-height:52px;touch-action:manipulation}
+.vr-submit:hover{background:#96390f}
+.vr-submit:focus-visible{outline:3px solid #75411e;outline-offset:2px}
+.vr-submit:disabled{opacity:.6;cursor:default}
+.vr-alt{margin:10px 0 0;text-align:center;font-size:13px;color:#586674}
+.vr-alt a{color:var(--ink);font-weight:900;text-decoration:underline}
+.vr-done{text-align:center;padding:8px 2px 2px}
+.vr-done[hidden]{display:none}
+.vr-done .ok{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.vr-done h3{margin:0 0 10px;font-size:20px;color:var(--ink);font-weight:900;line-height:1.4;word-break:keep-all}
+.vr-done p{margin:0 0 18px;font-size:14.5px;line-height:1.75;color:#33474a;word-break:keep-all}
+.vr-call{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--brand);color:#221000;font-weight:900;font-size:17px;border-radius:8px;padding:15px;text-decoration:none;min-height:52px;border:2px solid #b94b16}
+.vr-retry{display:inline-block;margin-top:14px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:8px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:44px}
+@media(max-width:700px){.vr-modal{padding:22px 16px 18px;max-height:calc(100vh - 20px)}.vr-overlay{padding:10px;align-items:flex-start}.vr-title{font-size:19px}.vr-row input,.vr-row select,.vr-row textarea{font-size:16px}}
 </style>
 </head>
 <body>
@@ -578,7 +640,38 @@ a:focus-visible,button:focus-visible{outline:3px solid #75411e;outline-offset:3p
   <a class="cta cta--sub" href="sms:01046987019?body=%EB%AA%85%EB%8D%95%EC%97%AD%20%ED%8D%BC%EC%8A%A4%ED%8A%B8%EB%A7%88%ED%81%AC%20%EB%AF%BC%EA%B0%84%EC%9E%84%EB%8C%80%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">✉ 문자 문의</a>
 </div>
 
+<div class="float-stack">
+<button type="button" class="float-visit" id="visitOpenBtn" aria-haspopup="dialog" aria-controls="visitModal"><span class="float-visit-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#b94b16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/><path d="M9 14.5l2 2 4-4"/></svg></span><span class="float-visit-txt"><small>모델하우스</small><strong>방문예약</strong></span></button>
 <a class="float-call" href="tel:01046987019" aria-label="혜택문의 전화 상담 010-4698-7019 (클릭 시 전화 연결)"><span class="float-call-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#b94b16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span class="float-call-txt"><small>혜택문의</small><strong>010-4698-7019</strong></span></a>
+</div>
+<div class="vr-overlay" id="visitModal" hidden>
+  <div class="vr-modal" role="dialog" aria-modal="true" aria-labelledby="vrTitle">
+    <button type="button" class="vr-close" id="visitCloseBtn" aria-label="방문예약 창 닫기">&times;</button>
+    <span class="vr-kicker">MODEL HOUSE VISIT</span>
+    <h3 class="vr-title" id="vrTitle">e편한세상 명덕역 퍼스트마크 모델하우스 방문예약</h3>
+    <p class="vr-guide">방문 예약을 남겨 주시면 담당자가 확인 후 연락드립니다. 잔여 세대·임대 조건·특별혜택은 유선으로 안내드립니다.</p>
+    <div class="vr-error" id="visitError" role="alert">접수 중 오류가 발생했습니다. 잠시 후 다시 시도하시거나 <a href="tel:01046987019">010-4698-7019</a>로 전화 주시면 바로 예약을 도와드리겠습니다.</div>
+    <form id="visitForm">
+      <div class="vr-row"><label for="visitor_name">성함 <span class="req" aria-hidden="true">*</span></label><input id="visitor_name" name="name" type="text" required autocomplete="name" placeholder="성함을 입력해 주세요" maxlength="30"></div>
+      <div class="vr-row"><label for="visitor_phone">연락처 <span class="req" aria-hidden="true">*</span></label><input id="visitor_phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" pattern="0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}" title="010-0000-0000 형식으로 입력해 주세요" maxlength="20"></div>
+      <div class="vr-row"><label for="visit_date">방문 희망일</label><input id="visit_date" name="visit_date" type="date"></div>
+      <div class="vr-row"><label for="visit_time">방문 희망 시간대</label><select id="visit_time" name="visit_time"><option value="">시간대를 선택해 주세요</option><option>오전 10:00~12:00</option><option>오후 12:00~14:00</option><option>오후 14:00~16:00</option><option>오후 16:00~18:00</option><option>기타(유선 협의)</option></select></div>
+      <div class="vr-row"><label for="interest">관심 타입</label><select id="interest" name="interest"><option value="">관심 타입을 선택해 주세요</option><option>39㎡ 타입</option><option>41㎡ 타입</option><option>39㎡·41㎡ 모두 상담</option><option>기타 문의</option></select></div>
+      <div class="vr-row"><label for="message">문의사항 <span class="opt">(선택)</span></label><textarea id="message" name="message" placeholder="궁금하신 점을 남겨주시면 상담에 도움이 됩니다." maxlength="500"></textarea></div>
+      <label class="vr-consent" for="consent"><input id="consent" name="consent" type="checkbox" required><span><strong>[필수] 개인정보 수집 및 이용 동의</strong><br>수집항목: 성함, 연락처, 방문 희망일·시간대, 관심 타입, 문의사항 / 수집·이용 목적: 모델하우스 방문예약 접수 및 상담 안내 / 보유기간: 상담 완료 후 3개월 이내 파기(관계 법령에 따른 보존 의무가 있는 경우 해당 기간)</span></label>
+      <button type="submit" class="vr-submit" id="visitSubmit">방문예약 신청하기</button>
+      <p class="vr-alt">전화가 편하시면 <a href="tel:01046987019">010-4698-7019</a>로 바로 연락 주셔도 됩니다.</p>
+    </form>
+    <div class="vr-done" id="visitDone" hidden aria-live="polite">
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>방문예약 접수 완료</h3>
+      <p>방문예약이 정상 접수되었습니다.<br>담당자가 확인 후 빠르게 연락드리겠습니다.</p>
+      <a class="vr-call" href="tel:01046987019">&#9742; 010-4698-7019 바로 전화하기</a>
+      <button type="button" class="vr-retry" id="visitAgainBtn">창 닫기</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 (function(){
@@ -593,6 +686,126 @@ a:focus-visible,button:focus-visible{outline:3px solid #75411e;outline-offset:3p
     function toggleZoom(){img.classList.toggle('zoom');document.body.classList.toggle('zoom-on',img.classList.contains('zoom'));}
     img.addEventListener('click',toggleZoom);
     img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleZoom();}});
+  });
+})();
+</script>
+<script>
+/* 모델하우스 방문예약 — 모달 오픈/닫기, FormSubmit AJAX 전송, 실패 시 일반 POST 폴백 */
+(function(){
+  var btn=document.getElementById('visitOpenBtn'),overlay=document.getElementById('visitModal');
+  if(!btn||!overlay){return}
+  var form=document.getElementById('visitForm'),
+      doneBox=document.getElementById('visitDone'),
+      errBox=document.getElementById('visitError'),
+      submitBtn=document.getElementById('visitSubmit'),
+      dateInput=document.getElementById('visit_date'),
+      lastFocus=null,busy=false;
+  var TO='ysm30000@naver.com';
+  function todayStr(){
+    var n=new Date();
+    return new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  }
+  if(dateInput){dateInput.min=todayStr()}
+  function open(){
+    lastFocus=document.activeElement;
+    if(!doneBox.hidden){doneBox.hidden=true;form.hidden=false;form.reset();if(dateInput){dateInput.min=todayStr()}}
+    errBox.classList.remove('show');
+    overlay.hidden=false;
+    document.body.classList.add('vr-lock');
+    window.setTimeout(function(){var f=document.getElementById('visitor_name');if(f){f.focus()}},60);
+  }
+  function close(){
+    overlay.hidden=true;
+    document.body.classList.remove('vr-lock');
+    if(lastFocus&&lastFocus.focus){lastFocus.focus()}
+  }
+  function showDone(){
+    busy=false;
+    submitBtn.disabled=false;
+    submitBtn.textContent='방문예약 신청하기';
+    form.hidden=true;
+    doneBox.hidden=false;
+    doneBox.setAttribute('tabindex','-1');
+    doneBox.focus();
+    var m=document.querySelector('.vr-modal');
+    if(m){m.scrollTop=0}
+  }
+  function fail(){
+    busy=false;
+    submitBtn.disabled=false;
+    submitBtn.textContent='방문예약 신청하기';
+    errBox.classList.add('show');
+    errBox.scrollIntoView({block:'nearest'});
+  }
+  /* AJAX가 통하지 않을 때(네트워크·HTTP 오류·응답 해석 불가) 일반 POST로 전송 */
+  function postFallback(payload){
+    var f=document.createElement('form');
+    f.method='POST';
+    f.action='https://formsubmit.co/'+TO;
+    f.style.display='none';
+    var fields={};
+    for(var k in payload){if(Object.prototype.hasOwnProperty.call(payload,k)){fields[k]=payload[k]}}
+    fields['_next']=location.origin+location.pathname;
+    for(var name in fields){
+      if(Object.prototype.hasOwnProperty.call(fields,name)){
+        var i=document.createElement('input');
+        i.type='hidden';i.name=name;i.value=fields[name];
+        f.appendChild(i);
+      }
+    }
+    document.body.appendChild(f);
+    f.submit();
+  }
+  btn.addEventListener('click',function(e){e.preventDefault();open()});
+  document.getElementById('visitCloseBtn').addEventListener('click',close);
+  document.getElementById('visitAgainBtn').addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay){close()}});
+  document.addEventListener('keydown',function(e){if(!overlay.hidden&&e.key==='Escape'){close()}});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy){return}
+    if(!form.checkValidity()){form.reportValidity();return}
+    busy=true;
+    errBox.classList.remove('show');
+    submitBtn.disabled=true;
+    submitBtn.textContent='접수 중...';
+    var d=new FormData(form);
+    var name=(d.get('name')||'')+'';
+    var payload={
+      _subject:'[e편한세상 명덕역 퍼스트마크] 방문예약 신청 - '+name,
+      _template:'table',
+      _captcha:'false',
+      '성함':name,
+      '연락처':(d.get('phone')||'')+'',
+      '방문 희망일':(d.get('visit_date')||'-')+'',
+      '방문 희망 시간대':(d.get('visit_time')||'-')+'',
+      '관심 타입':(d.get('interest')||'-')+'',
+      '문의사항':(d.get('message')||'-')+'',
+      '개인정보 동의':'동의함',
+      '접수 일시':new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})
+    };
+    fetch('https://formsubmit.co/ajax/'+TO,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){
+      return r.text().then(function(t){
+        var j=null;
+        try{j=JSON.parse(t)}catch(err){}
+        return {status:r.status,ok:r.ok,body:j,raw:t};
+      });
+    }).then(function(res){
+      window.__vrLast=res;
+      if(!res.ok||!res.body){postFallback(payload);return}
+      var ok=(res.body.success===true||res.body.success==='true');
+      if(ok){showDone()}else{
+        window.__vrDeclined=res.body.message||'';
+        fail();
+      }
+    }).catch(function(err){
+      window.__vrLast={error:String(err)};
+      postFallback(payload);
+    });
   });
 })();
 </script>
