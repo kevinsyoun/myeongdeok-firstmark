@@ -699,7 +699,7 @@ body.vr-lock{overflow:hidden}
       errBox=document.getElementById('visitError'),
       submitBtn=document.getElementById('visitSubmit'),
       dateInput=document.getElementById('visit_date'),
-      lastFocus=null,busy=false;
+      lastFocus=null,busy=false,slowTimer=null;
   var TO='ysm30000@naver.com';
   function todayStr(){
     var n=new Date();
@@ -720,6 +720,7 @@ body.vr-lock{overflow:hidden}
     if(lastFocus&&lastFocus.focus){lastFocus.focus()}
   }
   function showDone(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=null}
     busy=false;
     submitBtn.disabled=false;
     submitBtn.textContent='방문예약 신청하기';
@@ -731,6 +732,7 @@ body.vr-lock{overflow:hidden}
     if(m){m.scrollTop=0}
   }
   function fail(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=null}
     busy=false;
     submitBtn.disabled=false;
     submitBtn.textContent='방문예약 신청하기';
@@ -739,6 +741,7 @@ body.vr-lock{overflow:hidden}
   }
   /* AJAX가 통하지 않을 때(네트워크·HTTP 오류·응답 해석 불가) 일반 POST로 전송 */
   function postFallback(payload){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=null}
     var f=document.createElement('form');
     f.method='POST';
     f.action='https://formsubmit.co/'+TO;
@@ -769,6 +772,9 @@ body.vr-lock{overflow:hidden}
     errBox.classList.remove('show');
     submitBtn.disabled=true;
     submitBtn.textContent='접수 중...';
+    slowTimer=window.setTimeout(function(){
+      if(busy){submitBtn.textContent='전송 중입니다… 잠시만 기다려 주세요'}
+    },12000);
     var d=new FormData(form);
     var name=(d.get('name')||'')+'';
     var payload={
