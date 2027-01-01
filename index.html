@@ -730,7 +730,7 @@ body.vr-lock{overflow:hidden}
 })();
 </script>
 <script>
-/* 모델하우스 방문예약 · 세대 관람(집 보기) 사전신청 — 모달 오픈/닫기, FormSubmit AJAX 전송, 실패 시 일반 POST 폴백 */
+/* 모델하우스 방문예약 · 세대 관람(집 보기) 사전신청 — 모달 오픈/닫기, Google Apps Script 웹 앱(시트 저장+메일 알림)으로 전송 */
 (function(){
   var overlay=document.getElementById('visitModal');
   if(!overlay){return}
@@ -746,7 +746,7 @@ body.vr-lock{overflow:hidden}
       doneTitle=document.getElementById('visitDoneTitle'),
       doneText=document.getElementById('visitDoneText'),
       lastFocus=null,busy=false,slowTimer=null,mode='visit';
-  var TO='ysm30000@naver.com';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbwSDlXIgXwq3yce0s_-L6dwxDcNo8S7D0MfNxqSUdZ5m3K1megnACal77pUa6IvJUMa/exec';
   var VIEWING_OPTION='세대 관람(집 보기) 사전신청';
   var TEXT={
     visit:{kicker:'MODEL HOUSE VISIT',
@@ -814,26 +814,6 @@ body.vr-lock{overflow:hidden}
     errBox.classList.add('show');
     errBox.scrollIntoView({block:'nearest'});
   }
-  /* AJAX가 통하지 않을 때(네트워크·HTTP 오류·응답 해석 불가) 일반 POST로 전송 */
-  function postFallback(payload){
-    if(slowTimer){clearTimeout(slowTimer);slowTimer=null}
-    var f=document.createElement('form');
-    f.method='POST';
-    f.action='https://formsubmit.co/'+TO;
-    f.style.display='none';
-    var fields={};
-    for(var k in payload){if(Object.prototype.hasOwnProperty.call(payload,k)){fields[k]=payload[k]}}
-    fields['_next']=location.origin+location.pathname;
-    for(var name in fields){
-      if(Object.prototype.hasOwnProperty.call(fields,name)){
-        var i=document.createElement('input');
-        i.type='hidden';i.name=name;i.value=fields[name];
-        f.appendChild(i);
-      }
-    }
-    document.body.appendChild(f);
-    f.submit();
-  }
   document.querySelectorAll('[data-visit-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();open(b.getAttribute('data-visit-open'))})});
   document.getElementById('visitCloseBtn').addEventListener('click',close);
   document.getElementById('visitAgainBtn').addEventListener('click',close);
@@ -853,22 +833,20 @@ body.vr-lock{overflow:hidden}
     var d=new FormData(form);
     var name=(d.get('name')||'')+'';
     var payload={
-      _subject:'[e편한세상 명덕역 퍼스트마크] '+TEXT[mode].subject+' - '+name,
-      _template:'table',
-      _captcha:'false',
-      '신청 구분':TEXT[mode].kind,
-      '성함':name,
-      '연락처':(d.get('phone')||'')+'',
-      '방문 희망일':(d.get('visit_date')||'-')+'',
-      '방문 희망 시간대':(d.get('visit_time')||'-')+'',
-      '관심 타입':(d.get('interest')||'-')+'',
-      '문의사항':(d.get('message')||'-')+'',
-      '개인정보 동의':'동의함',
-      '접수 일시':new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})
+      site:'e편한세상 명덕역 퍼스트마크',
+      category:TEXT[mode].kind,
+      name:name,
+      phone:(d.get('phone')||'')+'',
+      visit_date:(d.get('visit_date')||'-')+'',
+      visit_time:(d.get('visit_time')||'-')+'',
+      interest:(d.get('interest')||'-')+'',
+      message:(d.get('message')||'-')+'',
+      consent:'동의함',
+      source:location.href
     };
-    fetch('https://formsubmit.co/ajax/'+TO,{
+    fetch(ENDPOINT,{
       method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(payload)
     }).then(function(r){
       return r.text().then(function(t){
@@ -878,7 +856,7 @@ body.vr-lock{overflow:hidden}
       });
     }).then(function(res){
       window.__vrLast=res;
-      if(!res.ok||!res.body){postFallback(payload);return}
+      if(!res.ok||!res.body){fail();return}
       var ok=(res.body.success===true||res.body.success==='true');
       if(ok){showDone()}else{
         window.__vrDeclined=res.body.message||'';
@@ -886,7 +864,7 @@ body.vr-lock{overflow:hidden}
       }
     }).catch(function(err){
       window.__vrLast={error:String(err)};
-      postFallback(payload);
+      fail();
     });
   });
 })();
